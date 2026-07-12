@@ -1,0 +1,23 @@
+{
+  "name": "cs465",
+  "version": "1.0.0",
+  "description": "Travlr Getaways MVC web application for CS 465",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "express",
+    "handlebars",
+    "mvc",
+    "travlr"
+  ],
+  "author": "Samari Robinson Camacho",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "hbs": "^4.2.1"
+  }
+}
