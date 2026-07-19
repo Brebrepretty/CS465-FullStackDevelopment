@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Gale Reef",
+    "image": "reef1.jpg",
+    "description": "Gale Reef is a beautiful island getaway with clear water, relaxing accommodations, and exciting activities."
+  },
+  {
+    "name": "Dawson's Reef",
+    "image": "reef2.jpg",
+    "description": "Dawson's Reef offers tropical beaches, snorkeling, and an unforgettable vacation experience."
+  },
+  {
+    "name": "Claire's Reef",
+    "image": "reef3.jpg",
+    "description": "Claire's Reef is a peaceful destination with scenic views, warm weather, and comfortable lodging."
+  }
+]
