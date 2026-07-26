@@ -2,6 +2,9 @@ const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 
+// Load the MongoDB connection
+require('./app_server/models/db');
+
 const routes = require('./app_server/routes');
 
 const app = express();
