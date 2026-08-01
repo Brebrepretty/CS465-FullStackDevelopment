@@ -2,10 +2,11 @@ const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 
-// Load the MongoDB connection
-require('./app_server/models/db');
+// Load the MongoDB connection from app_api
+require('./app_api/models/db');
 
 const routes = require('./app_server/routes');
+const apiRouter = require('./app_api/routes/index');
 
 const app = express();
 const port = 3000;
@@ -34,6 +35,10 @@ hbs.registerPartials(
     )
 );
 
+// Allow request bodies to be processed
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
 // Allow the website to use CSS, images, and static HTML files
 app.use(
     express.static(
@@ -43,6 +48,9 @@ app.use(
 
 // Register the website routes
 app.use('/', routes);
+
+// Register the REST API routes
+app.use('/api', apiRouter);
 
 // Start the Express server
 app.listen(port, () => {
