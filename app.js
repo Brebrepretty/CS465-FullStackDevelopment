@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 
-// Load the MongoDB connection from app_api
+// Load MongoDB connection
 require('./app_api/models/db');
 
 const routes = require('./app_server/routes');
@@ -11,50 +11,78 @@ const apiRouter = require('./app_api/routes/index');
 const app = express();
 const port = 3000;
 
-// Tell Express where the Handlebars view files are located
+// Handlebars configuration
 app.set(
-    'views',
-    path.join(__dirname, 'app_server', 'views')
+  'views',
+  path.join(__dirname, 'app_server', 'views')
 );
 
-// Use Handlebars as the view engine
 app.set('view engine', 'hbs');
 
-// Use app_server/views/layouts/layout.hbs as the main layout
 app.set('view options', {
-    layout: 'layouts/layout'
+  layout: 'layouts/layout'
 });
 
-// Register the Handlebars partials folder
 hbs.registerPartials(
-    path.join(
-        __dirname,
-        'app_server',
-        'views',
-        'partials'
-    )
+  path.join(
+    __dirname,
+    'app_server',
+    'views',
+    'partials'
+  )
 );
 
-// Allow request bodies to be processed
+// Process request bodies
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Allow the website to use CSS, images, and static HTML files
+// Static files
 app.use(
-    express.static(
-        path.join(__dirname, 'public')
-    )
+  express.static(
+    path.join(__dirname, 'public')
+  )
 );
 
-// Register the website routes
-app.use('/', routes);
+// Enable CORS for API
+app.use('/api', (req, res, next) => {
+  res.header(
+    'Access-Control-Allow-Origin',
+    '*'
+  );
 
-// Register the REST API routes
+  res.header(
+    'Access-Control-Allow-Headers',
+    'Origin, X-Requested-With, Content-Type, Accept'
+  );
+
+  res.header(
+    'Access-Control-Allow-Methods',
+    'GET, POST, PUT, DELETE, OPTIONS'
+  );
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
+
+// TEMPORARY TEST POST ROUTE
+app.post('/api/test', (req, res) => {
+  res.status(200).json({
+    message: 'POST works'
+  });
+});
+
+// REST API routes
 app.use('/api', apiRouter);
 
-// Start the Express server
+// Website routes
+app.use('/', routes);
+
+// Start server
 app.listen(port, () => {
-    console.log(
-        `Travlr Getaways is running on http://localhost:${port}`
-    );
+  console.log(
+    `Travlr Getaways is running on http://localhost:${port}`
+  );
 });
