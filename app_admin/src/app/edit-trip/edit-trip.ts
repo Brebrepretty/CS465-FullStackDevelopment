@@ -36,7 +36,7 @@ export class EditTrip implements OnInit {
 
     if (!tripCode) {
       alert('Unable to find the selected trip.');
-      this.router.navigate(['']);
+      this.router.navigate(['/trips']);
       return;
     }
 
@@ -87,7 +87,7 @@ export class EditTrip implements OnInit {
           this.message = 'Trip updated successfully!';
 
           setTimeout(() => {
-            this.router.navigate(['']);
+            this.router.navigate(['/trips']);
           }, 500);
         },
 

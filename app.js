@@ -1,9 +1,13 @@
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
+const passport = require('passport');
 
 // Load MongoDB connection
 require('./app_api/models/db');
+
+// Load Passport configuration
+require('./app_api/config/passport');
 
 const routes = require('./app_server/routes');
 const apiRouter = require('./app_api/routes/index');
@@ -36,6 +40,9 @@ hbs.registerPartials(
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Initialize Passport
+app.use(passport.initialize());
+
 // Static files
 app.use(
   express.static(
@@ -52,7 +59,7 @@ app.use('/api', (req, res, next) => {
 
   res.header(
     'Access-Control-Allow-Headers',
-    'Origin, X-Requested-With, Content-Type, Accept'
+    'Origin, X-Requested-With, Content-Type, Accept, Authorization'
   );
 
   res.header(
@@ -65,13 +72,6 @@ app.use('/api', (req, res, next) => {
   }
 
   next();
-});
-
-// TEMPORARY TEST POST ROUTE
-app.post('/api/test', (req, res) => {
-  res.status(200).json({
-    message: 'POST works'
-  });
 });
 
 // REST API routes
