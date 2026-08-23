@@ -56,4 +56,4 @@ The authentication portion of the project improved my understanding of secure lo
 
 ## Repository
 
-GitHub Repository: [CS 465 Full Stack Development](PASTE-YOUR-GITHUB-REPOSITORY-LINK-HERE)
+GitHub Repository: [CS 465 Full Stack Development](https://github.com/Brebrepretty/CS465-FullStackDevelopment)
