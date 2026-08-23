@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <h2>Add Trip</h2>
+
+  <form (ngSubmit)="addTrip()">
+
+    <div>
+      <label for="code">Trip Code</label>
+      <input
+        id="code"
+        name="code"
+        type="text"
+        [(ngModel)]="newTrip.code"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="name">Trip Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="newTrip.name"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="length">Length</label>
+      <input
+        id="length"
+        name="length"
+        type="text"
+        [(ngModel)]="newTrip.length"
+        placeholder="7 nights"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="start">Start Date</label>
+      <input
+        id="start"
+        name="start"
+        type="date"
+        [(ngModel)]="newTrip.start"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="resort">Resort</label>
+      <input
+        id="resort"
+        name="resort"
+        type="text"
+        [(ngModel)]="newTrip.resort"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="perPerson">Price Per Person</label>
+      <input
+        id="perPerson"
+        name="perPerson"
+        type="text"
+        [(ngModel)]="newTrip.perPerson"
+        placeholder="$1799"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="image">Image</label>
+      <input
+        id="image"
+        name="image"
+        type="text"
+        [(ngModel)]="newTrip.image"
+        placeholder="reef1.jpg"
+        required
+      >
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="newTrip.description"
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit">Add Trip</button>
+
+  </form>
+
+  @if (message) {
+    <p>{{ message }}</p>
+  }
+</div>

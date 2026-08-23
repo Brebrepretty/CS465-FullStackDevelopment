@@ -1,0 +1,32 @@
+[
+  {
+    "code": "GR001",
+    "name": "Gale Reef",
+    "length": "7 nights",
+    "start": "2026-09-15",
+    "resort": "Gale Reef Resort",
+    "perPerson": "$1799",
+    "image": "reef1.jpg",
+    "description": "Gale Reef is a beautiful island getaway with clear water, relaxing accommodations, and exciting activities."
+  },
+  {
+    "code": "DR001",
+    "name": "Dawson's Reef",
+    "length": "5 nights",
+    "start": "2026-10-10",
+    "resort": "Dawson's Reef Resort",
+    "perPerson": "$1499",
+    "image": "reef2.jpg",
+    "description": "Dawson's Reef offers tropical beaches, snorkeling, and an unforgettable vacation experience."
+  },
+  {
+    "code": "CR001",
+    "name": "Claire's Reef",
+    "length": "10 nights",
+    "start": "2026-11-05",
+    "resort": "Claire's Reef Resort",
+    "perPerson": "$2199",
+    "image": "reef3.jpg",
+    "description": "Claire's Reef is a peaceful destination with scenic views, warm weather, and comfortable lodging."
+  }
+]
